@@ -20,7 +20,7 @@ const chargeSchema = z
     currency: z.string().regex(/^[A-Z]{3}$/, 'código ISO de 3 letras en mayúsculas'),
     method: z.literal(DEMO_CARD.METHOD),
     last4: z.enum([DEMO_CARD.APPROVE_LAST4, DEMO_CARD.REJECT_LAST4], {
-      errorMap: () => ({ message: 'tarjeta de demo: usar 1111 (aprueba) o 0000 (rechaza)' }),
+      error: 'tarjeta de demo: usar 1111 (aprueba) o 0000 (rechaza)',
     }),
   })
   .strict();

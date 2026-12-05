@@ -3,6 +3,7 @@ export interface Config {
   host: string;
   databaseUrl: string;
   databaseSsl: boolean;
+  databaseSslCaFile?: string;
   dbSchema: string;
   /** Token compartido solo entre orders y payments para /internal/*. */
   internalTokenOrders: string;
@@ -35,6 +36,7 @@ export function loadConfig(): Config {
     host: process.env.HOST || '127.0.0.1',
     databaseUrl: required('DATABASE_URL'),
     databaseSsl: process.env.DATABASE_SSL === 'true',
+    databaseSslCaFile: process.env.DATABASE_SSL_CA || undefined,
     dbSchema,
     internalTokenOrders,
   };

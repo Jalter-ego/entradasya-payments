@@ -49,7 +49,7 @@ El servidor no crea tablas al arrancar; si falta la migración, `/health` respon
 |---|---|
 | `PORT`, `HOST` | `3004` y `127.0.0.1`. Solo loopback: ni el navegador ni Nginx deben llegar a payments. |
 | `LOG_LEVEL` | `debug`, `info`, `warn`, `error` o `silent`. |
-| `DATABASE_URL`, `DATABASE_SSL` | Conexión exclusiva a `payments_db`. |
+| `DATABASE_URL`, `DATABASE_SSL`, `DATABASE_SSL_CA` | Conexión exclusiva a `payments_db`. |
 | `DB_SCHEMA` | `public` en local. En el Supabase compartido, `payments`. |
 | `INTERNAL_TOKEN_ORDERS` | Token del par orders ↔ payments, ≥ 24 caracteres. **Igual** a `PAYMENTS_INTERNAL_TOKEN` del `.env` de orders y distinto de los demás tokens. |
 
